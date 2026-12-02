@@ -4,447 +4,704 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🇫🇷 FRANCE RP - Emergency Hamburg</title>
+<meta name="theme-color" content="#080d19">
+<title>🇫🇷 FRANCE RP | Emergency Hamburg</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+--blue:#287cff;
+--red:#ff304c;
+--dark:#070b14;
+--panel:#101a2d;
+--muted:#a5b4ca;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #070b16;
-    color: white;
-    overflow-x: hidden;
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+font-family:Inter,Arial,sans-serif;
+background:var(--dark);
+color:white;
+overflow-x:hidden;
 }
 
-html {
-    scroll-behavior: smooth;
+body:before{
+content:"";
+position:fixed;
+inset:0;
+z-index:-2;
+background:
+radial-gradient(circle at 10% 10%,#1466ff25,transparent 30%),
+radial-gradient(circle at 90% 30%,#ff263525,transparent 30%),
+radial-gradient(circle at 50% 90%,#124c8c25,transparent 40%);
 }
 
-header {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    padding: 20px 8%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: rgba(5, 10, 25, 0.85);
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid #ffffff15;
-    z-index: 100;
+#particles{
+position:fixed;
+inset:0;
+z-index:-1;
+pointer-events:none;
 }
 
-.logo {
-    font-size: 23px;
-    font-weight: 900;
-    letter-spacing: 2px;
+header{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+z-index:100;
+padding:17px 7%;
+display:flex;
+align-items:center;
+justify-content:space-between;
+background:#070b14d9;
+backdrop-filter:blur(20px);
+border-bottom:1px solid #ffffff15;
 }
 
-.logo span {
-    color: #438cff;
+.logo{
+font-family:Orbitron,sans-serif;
+font-size:20px;
+font-weight:900;
+letter-spacing:2px;
+}
+.logo span{color:var(--blue)}
+
+nav{display:flex;gap:25px}
+nav a{
+color:#d2dced;
+text-decoration:none;
+font-size:12px;
+font-weight:800;
+transition:.3s;
+}
+nav a:hover{color:#65a5ff}
+
+.hero{
+min-height:100vh;
+position:relative;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:140px 20px 90px;
+overflow:hidden;
+background:
+linear-gradient(180deg,#07101ee8,#0b1425d9 65%,#070b14);
 }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    margin-left: 25px;
-    font-size: 14px;
-    transition: .3s;
+.grid-bg{
+position:absolute;
+inset:0;
+background-image:
+linear-gradient(#ffffff08 1px,transparent 1px),
+linear-gradient(90deg,#ffffff08 1px,transparent 1px);
+background-size:45px 45px;
+animation:gridMove 20s linear infinite;
+}
+@keyframes gridMove{
+to{background-position:45px 45px}
 }
 
-nav a:hover {
-    color: #438cff;
+.light-beam{
+position:absolute;
+width:130%;
+height:5px;
+top:22%;
+background:linear-gradient(90deg,transparent,#1684ff,transparent,#ff253f,transparent);
+filter:blur(15px);
+animation:beam 2s infinite alternate;
+}
+@keyframes beam{
+from{transform:translateX(-20%);opacity:.2}
+to{transform:translateX(20%);opacity:1}
 }
 
-.hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 120px 20px 70px;
-    position: relative;
-    overflow: hidden;
-    background:
-        radial-gradient(circle at 20% 30%, #123a7945, transparent 35%),
-        radial-gradient(circle at 80% 60%, #9d101d35, transparent 35%),
-        linear-gradient(160deg, #080d1b, #101b35, #070b16);
+.ring{
+position:absolute;
+width:500px;
+height:500px;
+border:1px solid #438cff22;
+border-radius:50%;
+box-shadow:0 0 100px #167aff15,inset 0 0 100px #167aff10;
+animation:ring 25s linear infinite;
+}
+.ring:before,.ring:after{
+content:"";
+position:absolute;
+border:1px solid #ff304c25;
+border-radius:50%;
+inset:35px;
+}
+.ring:after{inset:75px;border-color:#438cff35}
+@keyframes ring{to{transform:rotate(360deg)}}
+
+.hero-content{
+position:relative;
+z-index:2;
+max-width:1000px;
+animation:heroIn 1.2s ease;
+}
+@keyframes heroIn{
+from{opacity:0;transform:translateY(35px)}
+to{opacity:1;transform:translateY(0)}
 }
 
-.hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image:
-        linear-gradient(#ffffff08 1px, transparent 1px),
-        linear-gradient(90deg, #ffffff08 1px, transparent 1px);
-    background-size: 45px 45px;
-    animation: moveGrid 15s linear infinite;
+.flag{
+font-size:70px;
+margin-bottom:20px;
+animation:float 3s ease-in-out infinite;
+}
+@keyframes float{
+50%{transform:translateY(-13px)}
 }
 
-@keyframes moveGrid {
-    from { background-position: 0 0; }
-    to { background-position: 45px 45px; }
+.pill{
+display:inline-block;
+padding:11px 20px;
+border:1px solid #438cff80;
+background:#438cff18;
+color:#a7cbff;
+border-radius:40px;
+font-size:11px;
+letter-spacing:3px;
+font-weight:800;
+margin-bottom:25px;
 }
 
-.lights {
-    position: absolute;
-    top: 15%;
-    width: 100%;
-    height: 5px;
-    background: linear-gradient(90deg, transparent, #167aff, transparent, #ff263c, transparent);
-    filter: blur(15px);
-    animation: siren 1.2s infinite alternate;
+h1{
+font-family:Orbitron,sans-serif;
+font-size:clamp(48px,10vw,110px);
+font-weight:900;
+letter-spacing:5px;
+text-shadow:0 0 40px #438cff70;
+}
+h1 span{color:var(--blue)}
+
+.hero-sub{
+font-size:19px;
+line-height:1.8;
+color:#b7c5da;
+margin-top:25px;
+}
+.hero-sub strong{color:white}
+
+.hero-label{
+font-family:Orbitron,sans-serif;
+color:#77aaff;
+font-size:12px;
+letter-spacing:4px;
+margin-top:25px;
 }
 
-@keyframes siren {
-    from { opacity: .2; transform: translateX(-8%); }
-    to { opacity: 1; transform: translateX(8%); }
+.scroll-indicator{
+margin-top:60px;
+color:#9aabc4;
+font-size:11px;
+letter-spacing:3px;
+animation:float 2s infinite;
 }
 
-.hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 850px;
-    animation: appear 1.2s ease;
+section{padding:105px 7%}
+
+.section-header{
+text-align:center;
+margin-bottom:55px;
+}
+.eyebrow{
+color:#62a2ff;
+font-size:11px;
+letter-spacing:4px;
+font-weight:900;
+}
+h2{
+font-family:Orbitron,sans-serif;
+font-size:clamp(27px,5vw,43px);
+margin-top:15px;
+}
+.section-header p{
+color:var(--muted);
+margin-top:17px;
+line-height:1.8;
 }
 
-@keyframes appear {
-    from { opacity: 0; transform: translateY(35px); }
-    to { opacity: 1; transform: translateY(0); }
+.stats{
+max-width:1100px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+gap:20px;
+}
+.stat{
+background:linear-gradient(145deg,#172641,#0c1527);
+border:1px solid #ffffff15;
+border-radius:18px;
+padding:30px 15px;
+text-align:center;
+transition:.35s;
+}
+.stat:hover{
+transform:translateY(-9px);
+border-color:var(--blue);
+box-shadow:0 15px 40px #167aff20;
+}
+.stat-icon{font-size:37px}
+.stat strong{
+display:block;
+font-family:Orbitron,sans-serif;
+font-size:18px;
+margin:15px 0 9px;
+}
+.stat span{font-size:12px;color:#91a2bc}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+gap:27px;
+max-width:1050px;
+margin:auto;
+}
+.card{
+position:relative;
+padding:38px 28px;
+border-radius:22px;
+background:linear-gradient(145deg,#172641,#0b1425);
+border:1px solid #ffffff18;
+text-align:center;
+overflow:hidden;
+transition:.4s;
+box-shadow:0 20px 55px #0005;
+}
+.card:hover{
+transform:translateY(-11px);
+border-color:#438cff99;
+box-shadow:0 20px 60px #167aff22;
+}
+.card:before{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+height:2px;
+width:100%;
+background:linear-gradient(90deg,transparent,#438cff,transparent);
+transition:.6s;
+}
+.card:hover:before{left:100%}
+
+.card-icon{font-size:53px;margin-bottom:22px}
+.card h3{font-size:23px;margin-bottom:13px}
+.card p{font-size:14px;color:#a3b2c9;line-height:1.8}
+
+.code{
+margin:25px 0 16px;
+padding:19px 10px;
+border-radius:11px;
+background:#070d19;
+border:1px solid #438cff70;
+color:#9bc5ff;
+font-family:Orbitron,sans-serif;
+font-size:23px;
+font-weight:900;
+letter-spacing:3px;
+overflow-wrap:anywhere;
 }
 
-.flag {
-    font-size: 55px;
-    margin-bottom: 20px;
-    animation: float 3s ease-in-out infinite;
+.copy-btn{
+width:100%;
+padding:16px;
+border:0;
+border-radius:10px;
+background:linear-gradient(100deg,#145bc1,#438cff);
+color:white;
+font-weight:900;
+font-size:13px;
+letter-spacing:1px;
+cursor:pointer;
+transition:.3s;
+}
+.copy-btn:hover{
+transform:scale(1.04);
+box-shadow:0 0 25px #438cff80;
 }
 
-@keyframes float {
-    50% { transform: translateY(-12px); }
+.features{
+max-width:1100px;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+gap:20px;
+}
+.feature{
+padding:30px;
+border-radius:17px;
+background:linear-gradient(145deg,#14223b,#0c1527);
+border:1px solid #ffffff13;
+transition:.35s;
+}
+.feature:hover{
+transform:translateY(-7px);
+border-color:#438cff;
+}
+.feature-icon{font-size:37px}
+.feature h3{margin:17px 0 12px;font-size:18px}
+.feature p{font-size:13px;line-height:1.8;color:#9eacc2}
+
+.timeline{
+max-width:850px;
+margin:auto;
+display:grid;
+gap:18px;
+}
+.step{
+display:flex;
+align-items:center;
+gap:22px;
+padding:23px;
+background:#111d31;
+border:1px solid #ffffff13;
+border-radius:15px;
+}
+.step-number{
+width:45px;height:45px;flex-shrink:0;
+display:grid;place-items:center;
+background:#438cff20;
+border:1px solid #438cff70;
+border-radius:12px;
+color:#8fbdff;
+font-weight:900;
+}
+.step p{color:#a8b7cc;font-size:13px;line-height:1.7;margin-top:6px}
+
+.banner{
+max-width:1050px;
+margin:auto;
+padding:65px 25px;
+text-align:center;
+border:1px solid #438cff55;
+border-radius:25px;
+background:
+radial-gradient(circle at 50% 0%,#1b4e8d70,transparent 55%),
+linear-gradient(145deg,#142440,#0b1424);
+box-shadow:0 0 70px #1261c922;
+}
+.banner .flag{font-size:55px}
+.banner h2{font-size:clamp(25px,5vw,40px)}
+.banner p{
+max-width:650px;
+margin:20px auto;
+color:#afbed3;
+line-height:1.9;
 }
 
-.tag {
-    display: inline-block;
-    padding: 10px 18px;
-    border: 1px solid #438cff80;
-    border-radius: 30px;
-    background: #438cff18;
-    color: #8dbaff;
-    font-size: 12px;
-    letter-spacing: 2px;
-    margin-bottom: 25px;
+.reveal{
+opacity:0;
+transform:translateY(35px);
+transition:opacity .8s,transform .8s;
 }
+.reveal.visible{opacity:1;transform:translateY(0)}
 
-h1 {
-    font-size: clamp(45px, 8vw, 90px);
-    font-weight: 1000;
-    letter-spacing: 4px;
-    line-height: 1;
-    text-shadow: 0 0 35px #438cff70;
+footer{
+padding:50px 20px;
+text-align:center;
+background:#040811;
+border-top:1px solid #ffffff15;
+color:#8091aa;
 }
-
-h1 span {
-    color: #438cff;
+.footer-logo{
+font-family:Orbitron,sans-serif;
+font-size:23px;
+font-weight:900;
+margin-bottom:15px;
 }
+.footer-logo span{color:#438cff}
+footer p{font-size:12px;line-height:2}
 
-.subtitle {
-    color: #b7c4da;
-    font-size: 18px;
-    margin-top: 25px;
-    line-height: 1.7;
+.toast{
+position:fixed;
+bottom:25px;
+left:50%;
+z-index:200;
+transform:translate(-50%,100px);
+opacity:0;
+background:#142744;
+border:1px solid #438cff;
+padding:16px 25px;
+border-radius:12px;
+transition:.4s;
+box-shadow:0 10px 40px #0008;
 }
+.toast.show{transform:translate(-50%,0);opacity:1}
 
-.status {
-    margin: 30px auto;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    color: #c9d5e8;
-    font-size: 13px;
-}
-
-.dot {
-    width: 9px;
-    height: 9px;
-    background: #35e58a;
-    border-radius: 50%;
-    box-shadow: 0 0 15px #35e58a;
-    animation: blink 1s infinite;
-}
-
-@keyframes blink {
-    50% { opacity: .3; }
-}
-
-section {
-    padding: 90px 8%;
-}
-
-.section-title {
-    text-align: center;
-    font-size: 35px;
-    margin-bottom: 15px;
-}
-
-.section-desc {
-    text-align: center;
-    color: #9aaac3;
-    margin-bottom: 45px;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 25px;
-    max-width: 950px;
-    margin: auto;
-}
-
-.card {
-    padding: 35px 28px;
-    background: linear-gradient(145deg, #14213b, #0c1427);
-    border: 1px solid #ffffff17;
-    border-radius: 18px;
-    text-align: center;
-    transition: .35s;
-    box-shadow: 0 15px 40px #00000030;
-}
-
-.card:hover {
-    transform: translateY(-9px);
-    border-color: #438cff;
-    box-shadow: 0 15px 45px #167aff25;
-}
-
-.card-icon {
-    font-size: 45px;
-    margin-bottom: 20px;
-}
-
-.card h3 {
-    font-size: 22px;
-    margin-bottom: 12px;
-}
-
-.card p {
-    color: #9eacc2;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.code {
-    background: #070d1c;
-    border: 1px solid #438cff55;
-    padding: 15px;
-    border-radius: 10px;
-    margin: 22px 0 15px;
-    font-size: 22px;
-    font-weight: bold;
-    letter-spacing: 3px;
-    color: #8dbaff;
-}
-
-.copy-btn {
-    width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 9px;
-    background: linear-gradient(90deg, #176bdb, #438cff);
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .3s;
-}
-
-.copy-btn:hover {
-    transform: scale(1.04);
-    box-shadow: 0 0 25px #438cff70;
-}
-
-.info {
-    max-width: 850px;
-    margin: auto;
-    padding: 35px;
-    background: #111d33;
-    border: 1px solid #ffffff17;
-    border-radius: 18px;
-    text-align: center;
-}
-
-.info p {
-    color: #aab8cf;
-    line-height: 1.8;
-    margin-top: 15px;
-}
-
-footer {
-    padding: 30px 15px;
-    text-align: center;
-    background: #050914;
-    color: #71819b;
-    font-size: 13px;
-    border-top: 1px solid #ffffff12;
-}
-
-footer strong {
-    color: #438cff;
-}
-
-.toast {
-    position: fixed;
-    bottom: 25px;
-    left: 50%;
-    transform: translate(-50%, 100px);
-    background: #14213b;
-    border: 1px solid #438cff;
-    padding: 15px 25px;
-    border-radius: 10px;
-    z-index: 200;
-    transition: .4s;
-    opacity: 0;
-}
-
-.toast.show {
-    transform: translate(-50%, 0);
-    opacity: 1;
-}
-
-@media(max-width: 600px) {
-    header { padding: 17px 5%; }
-    nav a { margin-left: 10px; font-size: 12px; }
-    .logo { font-size: 17px; }
-    section { padding: 70px 5%; }
+@media(max-width:650px){
+header{padding:15px 5%}
+.logo{font-size:15px}
+nav{gap:10px}
+nav a{font-size:9px}
+section{padding:75px 5%}
+.hero-sub{font-size:15px}
+.ring{width:300px;height:300px}
 }
 </style>
 </head>
 
 <body>
 
+<canvas id="particles"></canvas>
+
 <header>
-    <div class="logo">🇫🇷 FRANCE <span>RP</span></div>
-    <nav>
-        <a href="#accueil">Accueil</a>
-        <a href="#codes">Codes</a>
-        <a href="#serveur">Le serveur</a>
-    </nav>
+<div class="logo">🇫🇷 FRANCE <span>RP</span></div>
+<nav>
+<a href="#accueil">ACCUEIL</a>
+<a href="#serveur">SERVEUR</a>
+<a href="#codes">CODES</a>
+<a href="#experience">EXPÉRIENCE</a>
+</nav>
 </header>
 
 <main>
+
 <section class="hero" id="accueil">
-    <div class="lights"></div>
+<div class="grid-bg"></div>
+<div class="light-beam"></div>
+<div class="ring"></div>
 
-    <div class="hero-content">
-        <div class="flag">🇫🇷</div>
-        <div class="tag">EMERGENCY HAMBURG • ROLEPLAY</div>
-
-        <h1>FRANCE <span>RP</span></h1>
-
-        <p class="subtitle">
-            Bienvenue sur FRANCE RP !<br>
-            Rejoins une communauté française passionnée de roleplay
-            sur Emergency Hamburg.
-        </p>
-
-        <div class="status">
-            <span class="dot"></span>
-            SERVEUR ROLEPLAY FRANÇAIS
-        </div>
-    </div>
+<div class="hero-content">
+<div class="flag">🇫🇷</div>
+<div class="pill">EMERGENCY HAMBURG • ROBLOX</div>
+<h1>FRANCE <span>RP</span></h1>
+<p class="hero-sub">
+UNE VILLE. DES HISTOIRES. UNE COMMUNAUTÉ.<br>
+Bienvenue dans l'univers de <strong>FRANCE RP</strong> !
+</p>
+<div class="hero-label">LE ROLEPLAY À LA FRANÇAISE</div>
+<div class="scroll-indicator">↓ DÉCOUVRIR NOTRE UNIVERS ↓</div>
+</div>
 </section>
 
-<section id="codes">
-    <h2 class="section-title">Accède aux informations</h2>
-    <p class="section-desc">
-        Retrouve les codes officiels de FRANCE RP.
-    </p>
+<section id="serveur" class="reveal">
+<div class="section-header">
+<div class="eyebrow">NOTRE IDENTITÉ</div>
+<h2>Bienvenue chez FRANCE RP</h2>
+<p>Un serveur privé français dédié au roleplay sur Emergency Hamburg.</p>
+</div>
 
-    <div class="cards">
-
-        <div class="card">
-            <div class="card-icon">🚔</div>
-            <h3>Serveur privé</h3>
-            <p>Nom du serveur : FRANCE RP</p>
-
-            <div class="code" id="serverCode">AURTJEUT</div>
-
-            <button class="copy-btn" onclick="copyCode('serverCode')">
-                📋 COPIER LE CODE
-            </button>
-        </div>
-
-        <div class="card">
-            <div class="card-icon">💬</div>
-            <h3>Discord</h3>
-            <p>Retrouve la communauté sur Discord.</p>
-
-            <div class="code" id="discordCode">2CKH2Msfa</div>
-
-            <button class="copy-btn" onclick="copyCode('discordCode')">
-                📋 COPIER LE CODE
-            </button>
-        </div>
-
-    </div>
+<div class="stats">
+<div class="stat">
+<div class="stat-icon">🇫🇷</div>
+<strong>FRANCE RP</strong>
+<span>Une identité française</span>
+</div>
+<div class="stat">
+<div class="stat-icon">🚔</div>
+<strong>ROLEPLAY</strong>
+<span>Des histoires à imaginer</span>
+</div>
+<div class="stat">
+<div class="stat-icon">🎮</div>
+<strong>ROBLOX</strong>
+<span>Emergency Hamburg</span>
+</div>
+<div class="stat">
+<div class="stat-icon">🤝</div>
+<strong>COMMUNAUTÉ</strong>
+<span>Respect et bonne ambiance</span>
+</div>
+</div>
 </section>
 
-<section id="serveur">
-    <h2 class="section-title">🇫🇷 À propos de FRANCE RP</h2>
-    <p class="section-desc">
-        Une expérience roleplay sur Emergency Hamburg.
-    </p>
+<section id="codes" class="reveal">
+<div class="section-header">
+<div class="eyebrow">ACCÈS & INFORMATIONS</div>
+<h2>Les codes officiels</h2>
+<p>Retrouve les informations de FRANCE RP et copie les codes en un clic.</p>
+</div>
 
-    <div class="info">
-        <h2>🚨 Bienvenue chez FRANCE RP</h2>
-        <p>
-            Prépare-toi à vivre une expérience roleplay dans
-            l'univers d'Emergency Hamburg. Découvre la vie en ville,
-            les métiers et les différentes situations de roleplay.
-        </p>
-        <p>
-            Respect, sérieux et bonne ambiance sont au rendez-vous.
-            La communauté t'attend !
-        </p>
-    </div>
+<div class="cards">
+<div class="card">
+<div class="card-icon">🚨</div>
+<h3>Serveur privé</h3>
+<p>Nom officiel : FRANCE RP</p>
+<p>Jeu : Emergency Hamburg</p>
+<div class="code" id="serverCode">qKefvyb5</div>
+<button class="copy-btn" onclick="copyCode('serverCode')">📋 COPIER LE CODE</button>
+</div>
+
+<div class="card">
+<div class="card-icon">💬</div>
+<h3>Communauté Discord</h3>
+<p>Retrouve les informations de la communauté.</p>
+<p>Code d'invitation Discord</p>
+<div class="code" id="discordCode">2CKH2Msfa</div>
+<button class="copy-btn" onclick="copyCode('discordCode')">📋 COPIER LE CODE</button>
+</div>
+</div>
 </section>
+
+<section id="experience" class="reveal">
+<div class="section-header">
+<div class="eyebrow">NOTRE UNIVERS</div>
+<h2>Une expérience roleplay</h2>
+<p>Construis ton personnage et invente tes propres aventures.</p>
+</div>
+
+<div class="features">
+<div class="feature">
+<div class="feature-icon">🚓</div>
+<h3>Vie en ville</h3>
+<p>Découvre la ville et crée tes propres histoires avec les autres joueurs.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">🚑</div>
+<h3>Services d'urgence</h3>
+<p>Explore les métiers et les interventions disponibles dans le jeu.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">🏙️</div>
+<h3>Immersion</h3>
+<p>Développe ton personnage et profite de l'univers d'Emergency Hamburg.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">🎭</div>
+<h3>Ton histoire</h3>
+<p>Invente ton parcours, tes rencontres et tes aventures.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">🤝</div>
+<h3>Respect</h3>
+<p>Le respect des autres joueurs est essentiel pour une bonne expérience.</p>
+</div>
+<div class="feature">
+<div class="feature-icon">⭐</div>
+<h3>Bonne ambiance</h3>
+<p>Partage des moments agréables avec la communauté.</p>
+</div>
+</div>
+</section>
+
+<section class="reveal">
+<div class="section-header">
+<div class="eyebrow">COMMENT ÇA MARCHE ?</div>
+<h2>Prépare ton arrivée</h2>
+<p>Quelques étapes simples pour retrouver FRANCE RP.</p>
+</div>
+
+<div class="timeline">
+<div class="step">
+<div class="step-number">01</div>
+<div><strong>Découvre Emergency Hamburg</strong><p>Retrouve le jeu sur la plateforme Roblox.</p></div>
+</div>
+<div class="step">
+<div class="step-number">02</div>
+<div><strong>Copie le code du serveur</strong><p>Utilise le bouton de copie dans la section des codes.</p></div>
+</div>
+<div class="step">
+<div class="step-number">03</div>
+<div><strong>Découvre FRANCE RP</strong><p>Retrouve le nom du serveur privé : FRANCE RP.</p></div>
+</div>
+<div class="step">
+<div class="step-number">04</div>
+<div><strong>Retrouve la communauté</strong><p>Copie le code Discord pour retrouver l'invitation.</p></div>
+</div>
+</div>
+</section>
+
+<section class="reveal">
+<div class="banner">
+<div class="flag">🇫🇷</div>
+<div class="eyebrow">LA COMMUNAUTÉ T'ATTEND</div>
+<h2>Bienvenue sur FRANCE RP</h2>
+<p>
+Prépare ton personnage, découvre Emergency Hamburg
+et invente tes propres histoires dans notre univers roleplay.
+</p>
+<div class="pill">FRANCE RP • EMERGENCY HAMBURG</div>
+</div>
+</section>
+
 </main>
 
 <footer>
-    <p>🇫🇷 <strong>FRANCE RP</strong> • Emergency Hamburg</p>
-    <p style="margin-top:10px;">Communauté indépendante de joueurs Roblox.</p>
+<div class="footer-logo">🇫🇷 FRANCE <span>RP</span></div>
+<p>Une communauté indépendante de joueurs Roblox.</p>
+<p>Jeu : Emergency Hamburg</p>
+<p style="margin-top:20px">© 2026 FRANCE RP — Tous droits réservés</p>
 </footer>
 
-<div class="toast" id="toast">✅ Code copié !</div>
+<div class="toast" id="toast">✅ Code copié avec succès !</div>
 
 <script>
-async function copyCode(id) {
-    const code = document.getElementById(id).innerText;
-    const toast = document.getElementById("toast");
+async function copyCode(id){
+const code=document.getElementById(id).innerText.trim();
+const toast=document.getElementById("toast");
 
-    try {
-        await navigator.clipboard.writeText(code);
-    } catch (error) {
-        const input = document.createElement("textarea");
-        input.value = code;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand("copy");
-        input.remove();
-    }
-
-    toast.classList.add("show");
-
-    setTimeout(() => {
-        toast.classList.remove("show");
-    }, 2200);
+try{
+await navigator.clipboard.writeText(code);
+}catch(error){
+const area=document.createElement("textarea");
+area.value=code;
+document.body.appendChild(area);
+area.select();
+document.execCommand("copy");
+area.remove();
 }
+
+toast.textContent="✅ "+code+" copié !";
+toast.classList.add("show");
+setTimeout(()=>toast.classList.remove("show"),2200);
+}
+
+// Animations d'apparition au défilement
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+observer.unobserve(entry.target);
+}
+});
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// Particules lumineuses en arrière-plan
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+let particles=[];
+
+function resize(){
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+}
+window.addEventListener("resize",resize);
+resize();
+
+for(let i=0;i<65;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+size:Math.random()*2+0.5,
+speed:Math.random()*.5+.15,
+alpha:Math.random()*.5+.2
+});
+}
+
+function animateParticles(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+particles.forEach(p=>{
+p.y-=p.speed;
+if(p.y<0){
+p.y=canvas.height;
+p.x=Math.random()*canvas.width;
+}
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+ctx.fillStyle="rgba(100,160,255,"+p.alpha+")";
+ctx.fill();
+});
+requestAnimationFrame(animateParticles);
+}
+animateParticles();
 </script>
 
 </body>
