@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🇫🇷 FRANCE RP - Emergency Hamburg</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #070b16;
+    color: white;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(5, 10, 25, 0.85);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #ffffff15;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #438cff;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 25px;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #438cff;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 120px 20px 70px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 20% 30%, #123a7945, transparent 35%),
+        radial-gradient(circle at 80% 60%, #9d101d35, transparent 35%),
+        linear-gradient(160deg, #080d1b, #101b35, #070b16);
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(#ffffff08 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+    background-size: 45px 45px;
+    animation: moveGrid 15s linear infinite;
+}
+
+@keyframes moveGrid {
+    from { background-position: 0 0; }
+    to { background-position: 45px 45px; }
+}
+
+.lights {
+    position: absolute;
+    top: 15%;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, transparent, #167aff, transparent, #ff263c, transparent);
+    filter: blur(15px);
+    animation: siren 1.2s infinite alternate;
+}
+
+@keyframes siren {
+    from { opacity: .2; transform: translateX(-8%); }
+    to { opacity: 1; transform: translateX(8%); }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+    animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(35px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.flag {
+    font-size: 55px;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px); }
+}
+
+.tag {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid #438cff80;
+    border-radius: 30px;
+    background: #438cff18;
+    color: #8dbaff;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: clamp(45px, 8vw, 90px);
+    font-weight: 1000;
+    letter-spacing: 4px;
+    line-height: 1;
+    text-shadow: 0 0 35px #438cff70;
+}
+
+h1 span {
+    color: #438cff;
+}
+
+.subtitle {
+    color: #b7c4da;
+    font-size: 18px;
+    margin-top: 25px;
+    line-height: 1.7;
+}
+
+.status {
+    margin: 30px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    color: #c9d5e8;
+    font-size: 13px;
+}
+
+.dot {
+    width: 9px;
+    height: 9px;
+    background: #35e58a;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #35e58a;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .3; }
+}
+
+section {
+    padding: 90px 8%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.section-desc {
+    text-align: center;
+    color: #9aaac3;
+    margin-bottom: 45px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.card {
+    padding: 35px 28px;
+    background: linear-gradient(145deg, #14213b, #0c1427);
+    border: 1px solid #ffffff17;
+    border-radius: 18px;
+    text-align: center;
+    transition: .35s;
+    box-shadow: 0 15px 40px #00000030;
+}
+
+.card:hover {
+    transform: translateY(-9px);
+    border-color: #438cff;
+    box-shadow: 0 15px 45px #167aff25;
+}
+
+.card-icon {
+    font-size: 45px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: #9eacc2;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.code {
+    background: #070d1c;
+    border: 1px solid #438cff55;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 22px 0 15px;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    color: #8dbaff;
+}
+
+.copy-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #176bdb, #438cff);
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.copy-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 25px #438cff70;
+}
+
+.info {
+    max-width: 850px;
+    margin: auto;
+    padding: 35px;
+    background: #111d33;
+    border: 1px solid #ffffff17;
+    border-radius: 18px;
+    text-align: center;
+}
+
+.info p {
+    color: #aab8cf;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+footer {
+    padding: 30px 15px;
+    text-align: center;
+    background: #050914;
+    color: #71819b;
+    font-size: 13px;
+    border-top: 1px solid #ffffff12;
+}
+
+footer strong {
+    color: #438cff;
+}
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%, 100px);
+    background: #14213b;
+    border: 1px solid #438cff;
+    padding: 15px 25px;
+    border-radius: 10px;
+    z-index: 200;
+    transition: .4s;
+    opacity: 0;
+}
+
+.toast.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
+}
+
+@media(max-width: 600px) {
+    header { padding: 17px 5%; }
+    nav a { margin-left: 10px; font-size: 12px; }
+    .logo { font-size: 17px; }
+    section { padding: 70px 5%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🇫🇷 FRANCE <span>RP</span></div>
+    <nav>
+        <a href="#accueil">Accueil</a>
+        <a href="#codes">Codes</a>
+        <a href="#serveur">Le serveur</a>
+    </nav>
+</header>
+
+<main>
+<section class="hero" id="accueil">
+    <div class="lights"></div>
+
+    <div class="hero-content">
+        <div class="flag">🇫🇷</div>
+        <div class="tag">EMERGENCY HAMBURG • ROLEPLAY</div>
+
+        <h1>FRANCE <span>RP</span></h1>
+
+        <p class="subtitle">
+            Bienvenue sur FRANCE RP !<br>
+            Rejoins une communauté française passionnée de roleplay
+            sur Emergency Hamburg.
+        </p>
+
+        <div class="status">
+            <span class="dot"></span>
+            SERVEUR ROLEPLAY FRANÇAIS
+        </div>
+    </div>
+</section>
+
+<section id="codes">
+    <h2 class="section-title">Accède aux informations</h2>
+    <p class="section-desc">
+        Retrouve les codes officiels de FRANCE RP.
+    </p>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="card-icon">🚔</div>
+            <h3>Serveur privé</h3>
+            <p>Nom du serveur : FRANCE RP</p>
+
+            <div class="code" id="serverCode">AURTJEUT</div>
+
+            <button class="copy-btn" onclick="copyCode('serverCode')">
+                📋 COPIER LE CODE
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">💬</div>
+            <h3>Discord</h3>
+            <p>Retrouve la communauté sur Discord.</p>
+
+            <div class="code" id="discordCode">2CKH2Msfa</div>
+
+            <button class="copy-btn" onclick="copyCode('discordCode')">
+                📋 COPIER LE CODE
+            </button>
+        </div>
+
+    </div>
+</section>
+
+<section id="serveur">
+    <h2 class="section-title">🇫🇷 À propos de FRANCE RP</h2>
+    <p class="section-desc">
+        Une expérience roleplay sur Emergency Hamburg.
+    </p>
+
+    <div class="info">
+        <h2>🚨 Bienvenue chez FRANCE RP</h2>
+        <p>
+            Prépare-toi à vivre une expérience roleplay dans
+            l'univers d'Emergency Hamburg. Découvre la vie en ville,
+            les métiers et les différentes situations de roleplay.
+        </p>
+        <p>
+            Respect, sérieux et bonne ambiance sont au rendez-vous.
+            La communauté t'attend !
+        </p>
+    </div>
+</section>
+</main>
+
+<footer>
+    <p>🇫🇷 <strong>FRANCE RP</strong> • Emergency Hamburg</p>
+    <p style="margin-top:10px;">Communauté indépendante de joueurs Roblox.</p>
+</footer>
+
+<div class="toast" id="toast">✅ Code copié !</div>
+
+<script>
+async function copyCode(id) {
+    const code = document.getElementById(id).innerText;
+    const toast = document.getElementById("toast");
+
+    try {
+        await navigator.clipboard.writeText(code);
+    } catch (error) {
+        const input = document.createElement("textarea");
+        input.value = code;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand("copy");
+        input.remove();
+    }
+
+    toast.classList.add("show");
+
+    setTimeout(() => {
+        toast.classList.remove("show");
+    }, 2200);
+}
+</script>
+
+</body>
+</html>
